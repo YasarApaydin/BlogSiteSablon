@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitAnalytics - GitHub Repository Analysis Tool</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts - Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- AOS - Animate On Scroll Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner">
+      <div class="double-bounce1"></div>
+      <div class="double-bounce2"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="fab fa-github"></i>
+          <span>GitAnalytics</span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="analyzer.html">Code Analyzer</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          
+          <div class="auth-buttons">
+            <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+              <i class="fas fa-sign-in-alt me-1"></i>Sign In
+            </button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">
+              <i class="fas fa-user-plus me-1"></i>Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="hero-content">
+            <h1>Analyze & Optimize Your GitHub Repositories</h1>
+            <p class="lead">GitAnalytics helps developers and teams improve code quality, security, and collaboration through comprehensive repository analysis.</p>
+            <div class="hero-buttons">
+              <a href="analyzer.html" class="btn btn-primary btn-lg">
+                <i class="fas fa-search me-2"></i>Analyze Your Code
+              </a>
+              <a href="#features" class="btn btn-outline-primary btn-lg ms-2">
+                <i class="fas fa-info-circle me-2"></i>Learn More
+              </a>
+            </div>
+            
+            <div class="hero-stats">
+              <div class="stat-item">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Repositories Analyzed</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">5K+</div>
+                <div class="stat-label">Happy Developers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Accuracy Rate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="hero-image">
+            <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="GitAnalytics" class="img-fluid rounded-lg">
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-wave">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+        <path fill="#f8f9fa" fill-opacity="1" d="M0,128L48,144C96,160,192,192,288,181.3C384,171,480,117,576,117.3C672,117,768,171,864,181.3C960,192,1056,160,1152,149.3C1248,139,1344,149,1392,154.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Analyzer Demo Section -->
+  <section class="analyzer-demo-section py-5 bg-light" id="features">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <h2>Analyze Your GitHub Repository</h2>
+        <p class="text-muted">Get insights into your code quality, security, and performance</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-5" data-aos="fade-right">
+          <form id="demoAnalyzerForm" class="analyzer-form">
+            <div class="mb-4">
+              <label for="demoRepoUrl" class="form-label">Enter GitHub Repository URL</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="fab fa-github"></i></span>
+                <input type="text" class="form-control" id="demoRepoUrl" placeholder="username/repository" required>
+                <button class="btn btn-primary" type="submit">
+                  <i class="fas fa-search me-2"></i>Analyze
+                </button>
+              </div>
+              <small class="form-text text-muted">Example: facebook/react or microsoft/vscode</small>
+            </div>
+            
+            <div class="popular-repos">
+              <p class="mb-2">Try these popular repositories:</p>
+              <div class="repo-buttons">
+                <button type="button" class="btn btn-sm btn-outline-secondary me-2 mb-2" data-repo="facebook/react">facebook/react</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary me-2 mb-2" data-repo="tensorflow/tensorflow">tensorflow/tensorflow</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary me-2 mb-2" data-repo="microsoft/vscode">microsoft/vscode</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary me-2 mb-2" data-repo="vuejs/vue">vuejs/vue</button>
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <label class="form-label">Analysis Options</label>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="codeQualityCheck" checked>
+                <label class="form-check-label" for="codeQualityCheck">
+                  <i class="fas fa-code me-1"></i>Code Quality Analysis
+                </label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="securityCheck" checked>
+                <label class="form-check-label" for="securityCheck">
+                  <i class="fas fa-shield-alt me-1"></i>Security Vulnerability Detection
+                </label>
+              </div>
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="performanceCheck" checked>
+                <label class="form-check-label" for="performanceCheck">
+                  <i class="fas fa-tachometer-alt me-1"></i>Performance Analysis
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="collaborationCheck" checked>
+                <label class="form-check-label" for="collaborationCheck">
+                  <i class="fas fa-users me-1"></i>Collaboration Insights
+                </label>
+              </div>
+            </div>
+            
+            <div class="text-center">
+              <a href="analyzer.html" class="btn btn-primary btn-lg">
+                <i class="fas fa-tachometer-alt me-2"></i>Try Full Analyzer
+              </a>
+            </div>
+          </form>
+        </div>
+        
+        <div class="col-lg-7" data-aos="fade-left">
+          <div class="analyzer-preview">
+            <div class="analyzer-preview-header">
+              <span class="repo-name">facebook/react</span>
+              <div class="preview-controls">
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+                <span class="preview-dot"></span>
+              </div>
+            </div>
+            <div class="analyzer-preview-body">
+              <img src="https://images.pexels.com/photos/4551148/pexels-photo-4551148.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Analyzer Preview" class="img-fluid rounded">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section py-5">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <h2>Key Features</h2>
+        <p class="text-muted">Powerful tools to improve your GitHub repositories</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <h3>Code Quality Analysis</h3>
+            <p>Identify code smells, complexity issues, and potential bugs in your codebase to improve maintainability and reduce technical debt.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Security Analysis</h3>
+            <p>Detect security vulnerabilities, insecure dependencies, and potential exploits in your code before they become problems.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3>Performance Insights</h3>
+            <p>Understand performance bottlenecks, memory usage patterns, and optimization opportunities in your applications.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <h3>Dependency Analysis</h3>
+            <p>Visualize your project's dependencies, identify outdated packages, and get recommendations for updates.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Collaboration Insights</h3>
+            <p>Analyze team contribution patterns, code review practices, and collaboration metrics to improve teamwork.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Trend Analysis</h3>
+            <p>Track code quality, security, and performance metrics over time to see the impact of your improvements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works-section py-5 bg-light">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <h2>How It Works</h2>
+        <p class="text-muted">Simple steps to analyze your GitHub repositories</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+              <i class="fas fa-sign-in-alt"></i>
+            </div>
+            <h4>Connect Your Account</h4>
+            <p>Sign in with your GitHub account to access your repositories securely and start the analysis process.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <h4>Select Repository</h4>
+            <p>Choose the repository you want to analyze from your list or enter a public repository URL.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h4>Run Analysis</h4>
+            <p>Our AI-powered tools scan your code for quality, security, performance, and collaboration metrics.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-icon">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h4>View Results</h4>
+            <p>Get detailed insights, recommendations, and actionable steps to improve your code quality.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section py-5">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <h2>What Developers Say</h2>
+        <p class="text-muted">Trusted by thousands of developers worldwide</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"GitAnalytics helped us identify critical security vulnerabilities before our production release. The insights are incredibly detailed and actionable."</p>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Sarah Johnson" class="author-avatar">
+              <div class="author-info">
+                <h5>Sarah Johnson</h5>
+                <span>Lead Developer at TechCorp</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"The code quality metrics provided by GitAnalytics have significantly improved our development process. Our tech debt has decreased by 40%."</p>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Michael Chen" class="author-avatar">
+              <div class="author-info">
+                <h5>Michael Chen</h5>
+                <span>Engineering Manager at StartupXYZ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <p>"As a freelance developer, GitAnalytics gives me the confidence to deliver high-quality code to my clients. It's like having a senior developer review my work."</p>
+            </div>
+            <div class="testimonial-author">
+              <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Emily Rodriguez" class="author-avatar">
+              <div class="author-info">
+                <h5>Emily Rodriguez</h5>
+                <span>Freelance Full-Stack Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section py-5 bg-primary text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8" data-aos="fade-right">
+          <h2>Ready to Improve Your Code Quality?</h2>
+          <p class="lead mb-0">Join thousands of developers who trust GitAnalytics to maintain high-quality codebases.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+          <a href="analyzer.html" class="btn btn-light btn-lg">
+            <i class="fas fa-rocket me-2"></i>Start Analyzing Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-about">
+            <h3 class="footer-title">
+              <i class="fab fa-github me-2"></i>GitAnalytics
+            </h3>
+            <p>Empowering developers with comprehensive GitHub repository analysis tools to improve code quality, security, and collaboration.</p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-discord"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Product</h4>
+            <ul class="list-unstyled">
+              <li><a href="analyzer.html">Code Analyzer</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">API</a></li>
+              <li><a href="#">Enterprise</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Resources</h4>
+            <ul class="list-unstyled">
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Status</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Company</h4>
+            <ul class="list-unstyled">
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Partners</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Legal</h4>
+            <ul class="list-unstyled">
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">Security</a></li>
+              <li><a href="#">GDPR</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="copyright">&copy; 2024 GitAnalytics. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="credits">Built with <i class="fas fa-heart"></i> for developers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In to GitAnalytics
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember me</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-sign-in-alt me-2"></i>Sign In
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <p>Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Sign up here</a></p>
+            <a href="#">Forgot your password?</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registerModalLabel">
+            <i class="fas fa-user-plus me-2"></i>Create Account
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="registerForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="registerEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="registerPassword" required>
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="agreeToTerms" required>
+              <label class="form-check-label" for="agreeToTerms">
+                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-user-plus me-2"></i>Create Account
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <p>Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Sign in here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="main.js"></script>
+</body>
+</html>

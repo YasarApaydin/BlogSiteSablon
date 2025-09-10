@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Essential Code Quality Metrics Every Developer Should Know - GitAnalytics</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts - Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Prism.js for Code Highlighting -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner">
+      <div class="double-bounce1"></div>
+      <div class="double-bounce2"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="fab fa-github"></i>
+          <span>GitAnalytics</span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="analyzer.html">Code Analyzer</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          
+          <div class="auth-buttons">
+            <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+              <i class="fas fa-sign-in-alt me-1"></i>Sign In
+            </button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">
+              <i class="fas fa-user-plus me-1"></i>Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header blog-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="page-header-content">
+            <h1>Post Details</h1>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Post Details</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Content -->
+  <section class="post-section py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="post-content-wrapper">
+            <div class="post-header">
+              <div class="post-categories">
+                <a href="#" class="post-category development">
+                  <i class="fas fa-code me-1"></i>Development
+                </a>
+                <a href="#" class="post-category quality">
+                  <i class="fas fa-star me-1"></i>Code Quality
+                </a>
+              </div>
+              <h1 class="post-title">10 Essential Code Quality Metrics Every Developer Should Know</h1>
+              <div class="post-meta">
+                <div class="post-author">
+                  <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Author" class="author-avatar">
+                  <span>By <a href="#">David Chen</a></span>
+                </div>
+                <div class="post-date">
+                  <i class="far fa-calendar-alt"></i>
+                  <span>June 24, 2024</span>
+                </div>
+                <div class="post-comments">
+                  <i class="far fa-comments"></i>
+                  <span>12 Comments</span>
+                </div>
+                <div class="post-reading-time">
+                  <i class="far fa-clock"></i>
+                  <span>8 min read</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="post-featured-image">
+              <img src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Code Quality Metrics" class="img-fluid rounded-4">
+            </div>
+            
+            <div class="post-body">
+              <p class="lead">Code quality is a critical aspect of software development that can make or break a project. Here are the essential metrics every developer should track to ensure their code remains clean, maintainable, and efficient.</p>
+              
+              <p>In today's fast-paced development environment, maintaining high code quality is more important than ever. Poor quality code can lead to bugs, security vulnerabilities, and increased maintenance costs. By tracking these key metrics, you can ensure your codebase remains healthy and sustainable.</p>
+              
+              <h2>1. Cyclomatic Complexity</h2>
+              
+              <p>Cyclomatic complexity measures the number of linearly independent paths through a program's source code. In simpler terms, it quantifies how complex your code is by counting the number of decision points (such as if statements, while loops, and case statements).</p>
+              
+              <blockquote class="blockquote">
+                <p>"High cyclomatic complexity often indicates that code is difficult to test, maintain, and understand. Aim for a cyclomatic complexity under 10 for individual functions."</p>
+                <footer class="blockquote-footer">Martin Fowler, <cite title="Source">Refactoring: Improving the Design of Existing Code</cite></footer>
+              </blockquote>
+              
+              <h2>2. Code Coverage</h2>
+              
+              <p>Code coverage measures the percentage of your codebase that is executed during testing. This metric helps you identify areas of your code that aren't being tested properly.</p>
+              
+              <div class="code-block">
+<pre><code class="language-javascript">// Example of code that would improve code coverage
+function calculateDiscount(price, discountType) {
+  if (discountType === 'PREMIUM') {
+    return price * 0.2;
+  } else if (discountType === 'STANDARD') {
+    return price * 0.1;
+  } else {
+    // This branch might be missed in tests
+    return 0;
+  }
+}</code></pre>
+              </div>
+              
+              <p>Aim for at least 80% code coverage, but remember that the quality of tests matters more than just the percentage.</p>
+              
+              <h2>3. Code Duplication</h2>
+              
+              <p>Code duplication measures the amount of repeated code in your codebase. Duplicated code can lead to maintenance issues, as changes need to be made in multiple places.</p>
+              
+              <p>Tools like SonarQube or ESLint can help identify duplicated code. Aim to keep duplication below 5% of your overall codebase.</p>
+              
+              <div class="image-with-caption">
+                <img src="https://images.pexels.com/photos/1181290/pexels-photo-1181290.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Code Review" class="img-fluid rounded-3">
+                <span class="caption">Regular code reviews can help identify issues early</span>
+              </div>
+              
+              <h2>4. Code Churn</h2>
+              
+              <p>Code churn measures how often code is modified over time. High churn can indicate instability or poor initial design that requires frequent changes.</p>
+              
+              <p>Monitor files with high churn rates, as these might benefit from refactoring or a more thoughtful design approach.</p>
+              
+              <h2>5. Maintainability Index</h2>
+              
+              <p>The maintainability index is a composite metric that takes into account cyclomatic complexity, lines of code, and Halstead volume to provide an overall assessment of how maintainable your code is.</p>
+              
+              <p>The index typically ranges from 0 to 100, with higher values indicating better maintainability. Aim for a score above 70 for most codebases.</p>
+              
+              <h2>6. Function/Method Size</h2>
+              
+              <p>This simple metric measures the number of lines in each function or method. Excessively long functions are harder to understand, test, and maintain.</p>
+              
+              <blockquote class="blockquote">
+                <p>"Functions should do one thing. They should do it well. They should do it only."</p>
+                <footer class="blockquote-footer">Robert C. Martin, <cite title="Source">Clean Code</cite></footer>
+              </blockquote>
+              
+              <p>Aim to keep functions under 30 lines of code, with most functions being 10-15 lines.</p>
+              
+              <h2>7. Comment Density</h2>
+              
+              <p>Comment density measures the ratio of comments to code. While comments can be helpful, excessive commenting might indicate overly complex code that needs refactoring.</p>
+              
+              <p>Focus on writing self-documenting code with clear variable names and logical structure, using comments to explain "why" rather than "what" the code is doing.</p>
+              
+              <h2>8. Depth of Inheritance</h2>
+              
+              <p>This metric measures how many levels of inheritance exist in your object-oriented code. Deep inheritance hierarchies can make code harder to understand and maintain.</p>
+              
+              <p>Most experts recommend keeping inheritance depth to 3 or fewer levels, favoring composition over inheritance when possible.</p>
+              
+              <h2>9. Coupling and Cohesion</h2>
+              
+              <p>Coupling measures how interconnected different modules or classes are, while cohesion measures how focused a module is on a single purpose.</p>
+              
+              <p>Aim for low coupling (fewer dependencies between modules) and high cohesion (each module has a clear, singular purpose).</p>
+              
+              <h2>10. Technical Debt Ratio</h2>
+              
+              <p>Technical debt ratio measures the estimated time needed to fix all code smells and quality issues relative to the time it took to develop the application.</p>
+              
+              <p>Keep your technical debt ratio under 5% for sustainable development. Higher ratios indicate that you should dedicate time to refactoring and improving code quality.</p>
+              
+              <h2>Conclusion</h2>
+              
+              <p>By monitoring these metrics regularly, you can maintain a high-quality codebase that is easier to maintain, extend, and troubleshoot. Remember that these metrics are guidelines, not strict rules, and should be adapted to your specific project needs.</p>
+              
+              <p>Keep in mind that improving code quality is an ongoing process. Set up automated tools to track these metrics, and make code quality a core part of your development culture.</p>
+              
+              <div class="post-tags">
+                <i class="fas fa-tags"></i>
+                <a href="#" class="tag">Code Quality</a>
+                <a href="#" class="tag">Development</a>
+                <a href="#" class="tag">Best Practices</a>
+                <a href="#" class="tag">Software Engineering</a>
+                <a href="#" class="tag">Metrics</a>
+                <a href="#" class="tag">Testing</a>
+              </div>
+            </div>
+            
+            <div class="post-author-bio">
+              <div class="author-image">
+                <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="David Chen" class="img-fluid rounded-circle">
+              </div>
+              <div class="author-info">
+                <h4>David Chen</h4>
+                <p class="author-title">Senior Software Engineer</p>
+                <p>David is a senior software engineer with over 10 years of experience in web development and software architecture. He specializes in code quality and performance optimization.</p>
+                <div class="author-social">
+                  <a href="#" class="social-link">
+                    <i class="fab fa-twitter"></i>
+                  </a>
+                  <a href="#" class="social-link">
+                    <i class="fab fa-linkedin"></i>
+                  </a>
+                  <a href="#" class="social-link">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Comments Section -->
+            <div class="comments-section">
+              <h3>Comments <span class="comment-count">(12)</span></h3>
+              
+              <div class="comment-form">
+                <h4>Leave a Comment</h4>
+                <form>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <textarea class="form-control" rows="5" placeholder="Your Comment" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary mt-3">
+                    <i class="fas fa-paper-plane me-2"></i>Post Comment
+                  </button>
+                </form>
+              </div>
+              
+              <div class="comments-list">
+                <div class="comment">
+                  <div class="comment-avatar">
+                    <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Commenter" class="rounded-circle">
+                  </div>
+                  <div class="comment-content">
+                    <div class="comment-meta">
+                      <h5>Sarah Johnson</h5>
+                      <span class="comment-date">2 days ago</span>
+                    </div>
+                    <p>Great article! These metrics have been incredibly helpful in improving our team's code quality. The cyclomatic complexity metric alone has saved us from so many potential bugs.</p>
+                    <button class="btn btn-sm btn-outline-primary">
+                      <i class="fas fa-reply me-1"></i>Reply
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="comment">
+                  <div class="comment-avatar">
+                    <img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Commenter" class="rounded-circle">
+                  </div>
+                  <div class="comment-content">
+                    <div class="comment-meta">
+                      <h5>Mike Rodriguez</h5>
+                      <span class="comment-date">3 days ago</span>
+                    </div>
+                    <p>I particularly appreciate the emphasis on keeping functions under 30 lines. It's amazing how much more readable and testable code becomes when you follow this principle.</p>
+                    <button class="btn btn-sm btn-outline-primary">
+                      <i class="fas fa-reply me-1"></i>Reply
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="comment">
+                  <div class="comment-avatar">
+                    <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Commenter" class="rounded-circle">
+                  </div>
+                  <div class="comment-content">
+                    <div class="comment-meta">
+                      <h5>Emily Davis</h5>
+                      <span class="comment-date">1 week ago</span>
+                    </div>
+                    <p>The technical debt ratio is something I hadn't considered before. We're going to start tracking this in our next sprint. Thanks for the insight!</p>
+                    <button class="btn btn-sm btn-outline-primary">
+                      <i class="fas fa-reply me-1"></i>Reply
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="text-center mt-4">
+                <button class="btn btn-outline-primary">
+                  <i class="fas fa-comment me-2"></i>Load More Comments
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <div class="blog-sidebar">
+            <!-- Share -->
+            <div class="sidebar-widget">
+              <h4 class="widget-title">Share This Post</h4>
+              <div class="share-buttons">
+                <a href="#" class="share-btn twitter">
+                  <i class="fab fa-twitter"></i>
+                  <span>Twitter</span>
+                </a>
+                <a href="#" class="share-btn facebook">
+                  <i class="fab fa-facebook-f"></i>
+                  <span>Facebook</span>
+                </a>
+                <a href="#" class="share-btn linkedin">
+                  <i class="fab fa-linkedin"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a href="#" class="share-btn copy">
+                  <i class="fas fa-link"></i>
+                  <span>Copy Link</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Table of Contents -->
+            <div class="sidebar-widget">
+              <h4 class="widget-title">Table of Contents</h4>
+              <ul class="toc-list">
+                <li><a href="#cyclomatic-complexity">1. Cyclomatic Complexity</a></li>
+                <li><a href="#code-coverage">2. Code Coverage</a></li>
+                <li><a href="#code-duplication">3. Code Duplication</a></li>
+                <li><a href="#code-churn">4. Code Churn</a></li>
+                <li><a href="#maintainability-index">5. Maintainability Index</a></li>
+                <li><a href="#function-size">6. Function/Method Size</a></li>
+                <li><a href="#comment-density">7. Comment Density</a></li>
+                <li><a href="#inheritance-depth">8. Depth of Inheritance</a></li>
+                <li><a href="#coupling-cohesion">9. Coupling and Cohesion</a></li>
+                <li><a href="#technical-debt">10. Technical Debt Ratio</a></li>
+              </ul>
+            </div>
+
+            <!-- Related Posts -->
+            <div class="sidebar-widget">
+              <h4 class="widget-title">Related Posts</h4>
+              <div class="related-posts">
+                <div class="related-post">
+                  <div class="post-thumb">
+                    <img src="https://images.pexels.com/photos/1181290/pexels-photo-1181290.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Related Post">
+                  </div>
+                  <div class="post-info">
+                    <h5><a href="#">Security Best Practices for Modern Web Applications</a></h5>
+                    <span class="post-date">June 20, 2024</span>
+                  </div>
+                </div>
+                <div class="related-post">
+                  <div class="post-thumb">
+                    <img src="https://images.pexels.com/photos/4348404/pexels-photo-4348404.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Related Post">
+                  </div>
+                  <div class="post-info">
+                    <h5><a href="#">JavaScript Performance Optimization Techniques</a></h5>
+                    <span class="post-date">June 18, 2024</span>
+                  </div>
+                </div>
+                <div class="related-post">
+                  <div class="post-thumb">
+                    <img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Related Post">
+                  </div>
+                  <div class="post-info">
+                    <h5><a href="#">The Art of Effective Code Reviews</a></h5>
+                    <span class="post-date">June 15, 2024</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="sidebar-widget newsletter-widget">
+              <h4 class="widget-title">Newsletter</h4>
+              <p>Subscribe to get the latest articles and insights delivered to your inbox.</p>
+              <form class="newsletter-form">
+                <div class="mb-3">
+                  <input type="email" class="form-control" placeholder="Your email address" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="fas fa-envelope me-2"></i>Subscribe
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-about">
+            <h3 class="footer-title">
+              <i class="fab fa-github me-2"></i>GitAnalytics
+            </h3>
+            <p>Empowering developers with comprehensive GitHub repository analysis tools to improve code quality, security, and collaboration.</p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-discord"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Product</h4>
+            <ul class="list-unstyled">
+              <li><a href="analyzer.html">Code Analyzer</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">API</a></li>
+              <li><a href="#">Enterprise</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Resources</h4>
+            <ul class="list-unstyled">
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Status</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Company</h4>
+            <ul class="list-unstyled">
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Partners</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Legal</h4>
+            <ul class="list-unstyled">
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">Security</a></li>
+              <li><a href="#">GDPR</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="copyright">&copy; 2024 GitAnalytics. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="credits">Built with <i class="fas fa-heart"></i> for developers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In to GitAnalytics
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember me</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-sign-in-alt me-2"></i>Sign In
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <p>Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Sign up here</a></p>
+            <a href="#">Forgot your password?</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registerModalLabel">
+            <i class="fas fa-user-plus me-2"></i>Create Account
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="registerForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="registerEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="registerPassword" required>
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="agreeToTerms" required>
+              <label class="form-check-label" for="agreeToTerms">
+                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-user-plus me-2"></i>Create Account
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <p>Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Sign in here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Prism.js for Code Highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Details - GitAnalytics</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts - Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner">
+      <div class="double-bounce1"></div>
+      <div class="double-bounce2"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="fab fa-github"></i>
+          <span>GitAnalytics</span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="analyzer.html">Code Analyzer</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          
+          <div class="auth-buttons">
+            <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+              <i class="fas fa-sign-in-alt me-1"></i>Sign In
+            </button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">
+              <i class="fas fa-user-plus me-1"></i>Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header blog-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="page-header-content">
+            <h1>Post Details</h1>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Post Details</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Content -->
+  <section class="post-section py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="post-content-wrapper">
+            <div class="post-header">
+              <div class="post-categories">
+                <a href="#" class="post-category">
+                  <i class="fas fa-code me-1"></i>Development
+                </a>
+                <a href="#" class="post-category">
+                  <i class="fas fa-star me-1"></i>Code Quality
+                </a>
+              </div>
+              <h1 class="post-title">10 Essential Code Quality Metrics Every Developer Should Know</h1>
+              <div class="post-meta">
+                <div class="post-author">
+                  <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Author" class="author-avatar">
+                  <span>By <a href="#">David Chen</a></span>
+                </div>
+                <div class="post-date">
+                  <i class="far fa-calendar-alt me-1"></i>
+                  <span>June 24, 2024</span>
+                </div>
+                <div class="post-comments">
+                  <i class="far fa-comments me-1"></i>
+                  <span>12 Comments</span>
+                </div>
+                <div class="post-reading-time">
+                  <i class="far fa-clock me-1"></i>
+                  <span>8 min read</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="post-featured-image">
+              <img src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Code Quality Metrics" class="img-fluid rounded-4">
+            </div>
+            
+            <div class="post-body">
+              <p class="lead">Code quality is a critical aspect of software development that can make or break a project. Here are the essential metrics every developer should track to ensure their code remains clean, maintainable, and efficient.</p>
+              
+              <p>In today's fast-paced development environment, maintaining high code quality is more important than ever. Poor quality code can lead to bugs, security vulnerabilities, and increased maintenance costs. By tracking these key metrics, you can ensure your codebase remains healthy and sustainable.</p>
+              
+              <h2>1. Cyclomatic Complexity</h2>
+              
+              <p>Cyclomatic complexity measures the number of linearly independent paths through a program's source code. In simpler terms, it quantifies how complex your code is by counting the number of decision points (such as if statements, while loops, and case statements).</p>
+              
+              <blockquote class="blockquote">
+                <p>"High cyclomatic complexity often indicates that code is difficult to test, maintain, and understand. Aim for a cyclomatic complexity under 10 for individual functions."</p>
+                <footer class="blockquote-footer">Martin Fowler, <cite title="Source">Refactoring: Improving the Design of Existing Code</cite></footer>
+              </blockquote>
+              
+              <h2>2. Code Coverage</h2>
+              
+              <p>Code coverage measures the percentage of your codebase that is executed during testing. This metric helps you identify areas of your code that aren't being tested properly.</p>
+              
+              <div class="code-block">
+<pre><code class="language-javascript">// Example of code that would improve code coverage
+function calculateDiscount(price, discountType) {
+  if (discountType === 'PREMIUM') {
+    return price * 0.2;
+  } else if (discountType === 'STANDARD') {
+    return price * 0.1;
+  } else {
+    // This branch might be missed in tests
+    return 0;
+  }
+}</code></pre>
+              </div>
+              
+              <p>Aim for at least 80% code coverage, but remember that the quality of tests matters more than just the percentage.</p>
+              
+              <h2>3. Code Duplication</h2>
+              
+              <p>Code duplication measures the amount of repeated code in your codebase. Duplicated code can lead to maintenance issues, as changes need to be made in multiple places.</p>
+              
+              <p>Tools like SonarQube or ESLint can help identify duplicated code. Aim to keep duplication below 5% of your overall codebase.</p>
+              
+              <div class="image-with-caption">
+                <img src="https://images.pexels.com/photos/1181290/pexels-photo-1181290.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Code Review" class="img-fluid rounded-3">
+                <span class="caption">Regular code reviews can help identify issues early</span>
+              </div>
+              
+              <h2>4. Technical Debt Ratio</h2>
+              
+              <p>Technical debt ratio measures the estimated time needed to fix all code smells and quality issues relative to the time it took to develop the application.</p>
+              
+              <p>Keep your technical debt ratio under 5% for sustainable development. Higher ratios indicate that you should dedicate time to refactoring and improving code quality.</p>
+              
+              <h2>Conclusion</h2>
+              
+              <p>By monitoring these metrics regularly, you can maintain a high-quality codebase that is easier to maintain, extend, and troubleshoot. Remember that these metrics are guidelines, not strict rules, and should be adapted to your specific project needs.</p>
+              
+              <p>Keep in mind that improving code quality is an ongoing process. Set up automated tools to track these metrics, and make code quality a core part of your development culture.</p>
+              
+              <div class="post-tags">
+                <i class="fas fa-tags me-2"></i>
+                <a href="#" class="tag">Code Quality</a>
+                <a href="#" class="tag">Development</a>
+                <a href="#" class="tag">Best Practices</a>
+                <a href="#" class="tag">Software Engineering</a>
+                <a href="#" class="tag">Metrics</a>
+              </div>
+            </div>
+            
+            <div class="post-author-bio">
+              <div class="author-image">
+                <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="David Chen" class="img-fluid rounded-circle">
+              </div>
+              <div class="author-info">
+                <h4>David Chen</h4>
+                <p class="author-title">Senior Software Engineer</p>
+                <p>David is a senior software engineer with over 10 years of experience in web development and software architecture. He specializes in code quality and performance optimization.</p>
+                <div class="author-social">
+                  <a href="#" class="social-link">
+                    <i class="fab fa-twitter"></i>
+                  </a>
+                  <a href="#" class="social-link">
+                    <i class="fab fa-linkedin"></i>
+                  </a>
+                  <a href="#" class="social-link">
+                    <i class="fab fa-github"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Post Navigation -->
+            <div class="post-navigation">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="nav-previous">
+                    <span class="nav-label">
+                      <i class="fas fa-arrow-left me-2"></i>Previous Post
+                    </span>
+                    <h5><a href="#">Security Best Practices for Modern Web Applications</a></h5>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="nav-next text-md-end">
+                    <span class="nav-label">
+                      Next Post<i class="fas fa-arrow-right ms-2"></i>
+                    </span>
+                    <h5><a href="#">JavaScript Performance Optimization Techniques</a></h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Comments Section -->
+            <div class="comments-section">
+              <h3>Comments (12)</h3>
+              
+              <div class="comment-form">
+                <h4>Leave a Comment</h4>
+                <form>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="commentName" class="form-label">Name *</label>
+                        <input type="text" class="form-control" id="commentName" required>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="mb-3">
+                        <label for="commentEmail" class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="commentEmail" required>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="commentMessage" class="form-label">Comment *</label>
+                    <textarea class="form-control" id="commentMessage" rows="4" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane me-2"></i>Post Comment
+                  </button>
+                </form>
+              </div>
+              
+              <div class="comment-list">
+                <div class="comment">
+                  <div class="comment-author">
+                    <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Commenter" class="comment-avatar">
+                    <div class="comment-meta">
+                      <h5>Sarah Johnson</h5>
+                      <span class="comment-date">2 days ago</span>
+                    </div>
+                  </div>
+                  <div class="comment-content">
+                    <p>Great article! I've been struggling with code quality metrics in our team. This gives me a clear roadmap to follow.</p>
+                    <a href="#" class="comment-reply">
+                      <i class="fas fa-reply me-1"></i>Reply
+                    </a>
+                  </div>
+                </div>
+                
+                <div class="comment">
+                  <div class="comment-author">
+                    <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Commenter" class="comment-avatar">
+                    <div class="comment-meta">
+                      <h5>Mike Rodriguez</h5>
+                      <span class="comment-date">3 days ago</span>
+                    </div>
+                  </div>
+                  <div class="comment-content">
+                    <p>The cyclomatic complexity section was particularly helpful. We've implemented SonarQube based on your recommendations.</p>
+                    <a href="#" class="comment-reply">
+                      <i class="fas fa-reply me-1"></i>Reply
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <div class="blog-sidebar">
+            <!-- Table of Contents -->
+            <div class="sidebar-widget">
+              <h4 class="widget-title">Table of Contents</h4>
+              <ul class="toc-list">
+                <li><a href="#cyclomatic-complexity">Cyclomatic Complexity</a></li>
+                <li><a href="#code-coverage">Code Coverage</a></li>
+                <li><a href="#code-duplication">Code Duplication</a></li>
+                <li><a href="#technical-debt">Technical Debt Ratio</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+              </ul>
+            </div>
+            
+            <!-- Share -->
+            <div class="sidebar-widget">
+              <h4 class="widget-title">Share This Post</h4>
+              <div class="share-buttons">
+                <a href="#" class="share-btn twitter">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="share-btn facebook">
+                  <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="share-btn linkedin">
+                  <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="share-btn reddit">
+                  <i class="fab fa-reddit-alien"></i>
+                </a>
+              </div>
+            </div>
+            
+            <!-- Related Posts -->
+            <div class="sidebar-widget">
+              <h4 class="widget-title">Related Posts</h4>
+              <div class="related-posts">
+                <div class="related-post">
+                  <div class="post-thumb">
+                    <img src="https://images.pexels.com/photos/1181290/pexels-photo-1181290.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Related Post">
+                  </div>
+                  <div class="post-info">
+                    <h5><a href="#">Security Best Practices</a></h5>
+                    <span class="post-date">June 20, 2024</span>
+                  </div>
+                </div>
+                <div class="related-post">
+                  <div class="post-thumb">
+                    <img src="https://images.pexels.com/photos/4348404/pexels-photo-4348404.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Related Post">
+                  </div>
+                  <div class="post-info">
+                    <h5><a href="#">Performance Optimization</a></h5>
+                    <span class="post-date">June 18, 2024</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-about">
+            <h3 class="footer-title">
+              <i class="fab fa-github me-2"></i>GitAnalytics
+            </h3>
+            <p>Empowering developers with comprehensive GitHub repository analysis tools to improve code quality, security, and collaboration.</p>
+            <div class="social-links">
+              <a href="#" class="social-link">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="#" class="social-link">
+                <i class="fab fa-discord"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Product</h4>
+            <ul class="list-unstyled">
+              <li><a href="analyzer.html">Code Analyzer</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">API</a></li>
+              <li><a href="#">Enterprise</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Resources</h4>
+            <ul class="list-unstyled">
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Community</a></li>
+              <li><a href="#">Status</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Company</h4>
+            <ul class="list-unstyled">
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Partners</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h4 class="footer-title">Legal</h4>
+            <ul class="list-unstyled">
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">Security</a></li>
+              <li><a href="#">GDPR</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="copyright">&copy; 2024 GitAnalytics. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="credits">Built with <i class="fas fa-heart"></i> for developers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In to GitAnalytics
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">Remember me</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-sign-in-alt me-2"></i>Sign In
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <p>Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Sign up here</a></p>
+            <a href="#">Forgot your password?</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registerModalLabel">
+            <i class="fas fa-user-plus me-2"></i>Create Account
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="registerForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerEmail" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="registerEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="registerPassword" required>
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="agreeToTerms" required>
+              <label class="form-check-label" for="agreeToTerms">
+                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-user-plus me-2"></i>Create Account
+            </button>
+          </form>
+          <div class="text-center mt-3">
+            <p>Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Sign in here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="main.js"></script>
+</body>
+</html>

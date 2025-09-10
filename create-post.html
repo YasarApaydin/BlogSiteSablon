@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni Yazı Oluştur - GitAnalytics</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts - Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner">
+      <div class="double-bounce1"></div>
+      <div class="double-bounce2"></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="fab fa-github"></i>
+          <span>GitAnalytics</span>
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Ana Sayfa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="blog.html">Blog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="analyzer.html">Kod Analizi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">Hakkımızda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">İletişim</a>
+            </li>
+          </ul>
+          
+          <div class="auth-buttons">
+            <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+              <i class="fas fa-sign-in-alt me-1"></i>Giriş Yap
+            </button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#registerModal">
+              <i class="fas fa-user-plus me-1"></i>Kayıt Ol
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="page-header-content">
+            <h1>Yeni Blog Yazısı Oluştur</h1>
+            <p class="lead">Toplulukla bilgilerinizi paylaşın</p>
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a href="blog.html">Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Yazı Oluştur</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Creation Section -->
+  <section class="post-creation-section py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Main Editor -->
+        <div class="col-lg-8">
+          <div class="editor-wrapper">
+            <form id="postForm" class="post-form">
+              <!-- Post Title -->
+              <div class="mb-4">
+                <label for="postTitle" class="form-label">Yazı Başlığı *</label>
+                <input type="text" class="form-control form-control-lg" id="postTitle" 
+                       placeholder="Yazınız için çekici bir başlık girin..." required>
+              </div>
+
+              <!-- Featured Image -->
+              <div class="mb-4">
+                <label class="form-label">Öne Çıkan Görsel</label>
+                <div class="featured-image-upload">
+                  <div class="upload-area" id="uploadArea">
+                    <div class="upload-placeholder">
+                      <i class="fas fa-cloud-upload-alt"></i>
+                      <h5>Görsel Yükleyin</h5>
+                      <p>Dosyayı buraya sürükleyin veya tıklayarak seçin</p>
+                      <small class="text-muted">JPG, PNG veya GIF formatında, maksimum 5MB</small>
+                    </div>
+                    <input type="file" id="featuredImage" accept="image/*" style="display: none;">
+                  </div>
+                  <div class="image-preview" id="imagePreview" style="display: none;">
+                    <img id="previewImg" src="" alt="Önizleme" class="img-fluid rounded">
+                    <button type="button" class="btn btn-sm btn-danger remove-image" id="removeImage">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post Content -->
+              <div class="mb-4">
+                <label for="postContent" class="form-label">İçerik *</label>
+                <div class="editor-toolbar">
+                  <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-secondary" data-command="bold" title="Kalın">
+                      <i class="fas fa-bold"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" data-command="italic" title="İtalik">
+                      <i class="fas fa-italic"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" data-command="underline" title="Altı Çizili">
+                      <i class="fas fa-underline"></i>
+                    </button>
+                  </div>
+                  <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-secondary" data-command="insertUnorderedList" title="Madde İşareti">
+                      <i class="fas fa-list-ul"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" data-command="insertOrderedList" title="Numaralı Liste">
+                      <i class="fas fa-list-ol"></i>
+                    </button>
+                  </div>
+                  <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-secondary" data-command="createLink" title="Bağlantı">
+                      <i class="fas fa-link"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" data-command="insertImage" title="Resim">
+                      <i class="fas fa-image"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="editor-content">
+                  <div contenteditable="true" class="form-control editor-area" id="postContent" 
+                       style="min-height: 400px; padding: 1rem;" 
+                       placeholder="Yazınızı buraya yazın..."></div>
+                </div>
+              </div>
+
+              <!-- Post Excerpt -->
+              <div class="mb-4">
+                <label for="postExcerpt" class="form-label">Özet</label>
+                <textarea class="form-control" id="postExcerpt" rows="3" 
+                          placeholder="Yazınızın kısa bir özetini girin (isteğe bağlı)..."></textarea>
+                <small class="form-text text-muted">Bu özet blog listelerinde görünecektir.</small>
+              </div>
+
+              <!-- Post Tags -->
+              <div class="mb-4">
+                <label for="postTags" class="form-label">Etiketler</label>
+                <input type="text" class="form-control" id="postTags" 
+                       placeholder="Etiketleri virgülle ayırarak girin (örn: javascript, react, web development)">
+                <small class="form-text text-muted">İlgili etiketler yazınızın keşfedilmesine yardımcı olur.</small>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-flex gap-3">
+                <button type="button" class="btn btn-outline-secondary" id="saveDraft">
+                  <i class="fas fa-save me-2"></i>Taslak Olarak Kaydet
+                </button>
+                <button type="button" class="btn btn-outline-primary" id="previewPost">
+                  <i class="fas fa-eye me-2"></i>Önizleme
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-paper-plane me-2"></i>Yayınla
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+          <div class="editor-sidebar">
+            <!-- Publishing Options -->
+            <div class="sidebar-card">
+              <h5 class="card-title">
+                <i class="fas fa-cog me-2"></i>Yayın Ayarları
+              </h5>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label for="postCategory" class="form-label">Kategori *</label>
+                  <select class="form-select" id="postCategory" required>
+                    <option value="">Kategori seçin</option>
+                    <option value="development">Geliştirme</option>
+                    <option value="security">Güvenlik</option>
+                    <option value="performance">Performans</option>
+                    <option value="testing">Test</option>
+                    <option value="devops">DevOps</option>
+                    <option value="git">Git</option>
+                    <option value="tutorials">Eğitimler</option>
+                    <option value="tips">İpuçları</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="postStatus" class="form-label">Durum</label>
+                  <select class="form-select" id="postStatus">
+                    <option value="published">Yayınlanmış</option>
+                    <option value="draft">Taslak</option>
+                    <option value="scheduled">Zamanlanmış</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="publishDate" class="form-label">Yayın Tarihi</label>
+                  <input type="datetime-local" class="form-control" id="publishDate">
+                </div>
+
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="allowComments" checked>
+                  <label class="form-check-label" for="allowComments">
+                    Yorumlara izin ver
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- SEO Settings -->
+            <div class="sidebar-card">
+              <h5 class="card-title">
+                <i class="fas fa-search me-2"></i>SEO Ayarları
+              </h5>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label for="metaTitle" class="form-label">Meta Başlık</label>
+                  <input type="text" class="form-control" id="metaTitle" 
+                         placeholder="SEO için optimize edilmiş başlık">
+                  <small class="form-text text-muted">60 karakter önerilir</small>
+                </div>
+
+                <div class="mb-3">
+                  <label for="metaDescription" class="form-label">Meta Açıklama</label>
+                  <textarea class="form-control" id="metaDescription" rows="3" 
+                            placeholder="Yazının kısa açıklaması"></textarea>
+                  <small class="form-text text-muted">160 karakter önerilir</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Writing Tips -->
+            <div class="sidebar-card">
+              <h5 class="card-title">
+                <i class="fas fa-lightbulb me-2"></i>Yazı İpuçları
+              </h5>
+              <div class="card-body">
+                <ul class="list-unstyled small">
+                  <li><i class="fas fa-check-circle text-success me-2"></i>Açık ve anlaşılır başlık kullanın</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i>Alt başlıklarla içeriği bölümleyin</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i>Kod örnekleri ekleyin</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i>İlgili görseller kullanın</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i>Sonuç bölümü ekleyin</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Giriş Yap</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">E-posta</label>
+              <input type="email" class="form-control" id="loginEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Şifre</label>
+              <input type="password" class="form-control" id="loginPassword" required>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">Beni hatırla</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Kayıt Ol</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="registerForm">
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Ad Soyad</label>
+              <input type="text" class="form-control" id="fullName" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerEmail" class="form-label">E-posta</label>
+              <input type="email" class="form-control" id="registerEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerPassword" class="form-label">Şifre</label>
+              <input type="password" class="form-control" id="registerPassword" required>
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Şifre Tekrar</label>
+              <input type="password" class="form-control" id="confirmPassword" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Kayıt Ol</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="footer-brand">
+            <i class="fab fa-github"></i>
+            <span>GitAnalytics</span>
+          </div>
+          <p class="footer-description">
+            GitHub repository analizi için modern ve güçlü araçlar. Kod kalitesini artırın, güvenlik açıklarını tespit edin.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class="footer-title">Ürün</h5>
+          <ul class="footer-links">
+            <li><a href="analyzer.html">Kod Analizi</a></li>
+            <li><a href="#">Güvenlik Tarama</a></li>
+            <li><a href="#">Performans Analizi</a></li>
+            <li><a href="#">API</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class="footer-title">Şirket</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#">Kariyer</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class="footer-title">Destek</h5>
+          <ul class="footer-links">
+            <li><a href="#">Dökümanlar</a></li>
+            <li><a href="#">Yardım Merkezi</a></li>
+            <li><a href="#">Topluluk</a></li>
+            <li><a href="#">Durum</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class="footer-title">Yasal</h5>
+          <ul class="footer-links">
+            <li><a href="#">Gizlilik</a></li>
+            <li><a href="#">Şartlar</a></li>
+            <li><a href="#">Güvenlik</a></li>
+            <li><a href="#">Çerezler</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="footer-copyright">
+            © 2024 GitAnalytics. Tüm hakları saklıdır.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <div class="footer-social">
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Main JavaScript -->
+  <script src="main.js"></script>
+
+  <!-- Post Editor JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initPostEditor();
+    });
+
+    function initPostEditor() {
+      // Image upload functionality
+      const uploadArea = document.getElementById('uploadArea');
+      const featuredImage = document.getElementById('featuredImage');
+      const imagePreview = document.getElementById('imagePreview');
+      const previewImg = document.getElementById('previewImg');
+      const removeImage = document.getElementById('removeImage');
+
+      uploadArea.addEventListener('click', () => featuredImage.click());
+      
+      featuredImage.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            previewImg.src = e.target.result;
+            uploadArea.style.display = 'none';
+            imagePreview.style.display = 'block';
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      removeImage.addEventListener('click', () => {
+        featuredImage.value = '';
+        uploadArea.style.display = 'block';
+        imagePreview.style.display = 'none';
+      });
+
+      // Drag and drop functionality
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+      });
+
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+      });
+
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+          featuredImage.files = files;
+          featuredImage.dispatchEvent(new Event('change'));
+        }
+      });
+
+      // Editor toolbar functionality
+      const toolbarButtons = document.querySelectorAll('[data-command]');
+      const editor = document.getElementById('postContent');
+
+      toolbarButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          const command = button.getAttribute('data-command');
+          
+          if (command === 'createLink') {
+            const url = prompt('Bağlantı URL\'si girin:');
+            if (url) {
+              document.execCommand(command, false, url);
+            }
+          } else if (command === 'insertImage') {
+            const url = prompt('Resim URL\'si girin:');
+            if (url) {
+              document.execCommand(command, false, url);
+            }
+          } else {
+            document.execCommand(command, false, null);
+          }
+          
+          editor.focus();
+        });
+      });
+
+      // Auto-save functionality
+      let autoSaveTimer;
+      const autoSave = () => {
+        const formData = getFormData();
+        localStorage.setItem('post_draft', JSON.stringify(formData));
+        console.log('Taslak otomatik kaydedildi');
+      };
+
+      editor.addEventListener('input', () => {
+        clearTimeout(autoSaveTimer);
+        autoSaveTimer = setTimeout(autoSave, 3000);
+      });
+
+      // Load draft if exists
+      const savedDraft = localStorage.getItem('post_draft');
+      if (savedDraft) {
+        const draftData = JSON.parse(savedDraft);
+        loadFormData(draftData);
+      }
+
+      // Form submission
+      const postForm = document.getElementById('postForm');
+      postForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const formData = getFormData();
+        if (validateForm(formData)) {
+          console.log('Yazı gönderiliyor:', formData);
+          alert('Yazınız başarıyla yayınlandı!');
+          localStorage.removeItem('post_draft');
+          // Redirect to blog page
+          window.location.href = 'blog.html';
+        }
+      });
+
+      // Save draft button
+      document.getElementById('saveDraft').addEventListener('click', () => {
+        const formData = getFormData();
+        localStorage.setItem('post_draft', JSON.stringify(formData));
+        alert('Taslak kaydedildi!');
+      });
+
+      // Preview button
+      document.getElementById('previewPost').addEventListener('click', () => {
+        // Implementation for preview functionality
+        alert('Önizleme özelliği yakında eklenecek!');
+      });
+    }
+
+    function getFormData() {
+      return {
+        title: document.getElementById('postTitle').value,
+        content: document.getElementById('postContent').innerHTML,
+        excerpt: document.getElementById('postExcerpt').value,
+        tags: document.getElementById('postTags').value,
+        category: document.getElementById('postCategory').value,
+        status: document.getElementById('postStatus').value,
+        publishDate: document.getElementById('publishDate').value,
+        allowComments: document.getElementById('allowComments').checked,
+        metaTitle: document.getElementById('metaTitle').value,
+        metaDescription: document.getElementById('metaDescription').value
+      };
+    }
+
+    function loadFormData(data) {
+      document.getElementById('postTitle').value = data.title || '';
+      document.getElementById('postContent').innerHTML = data.content || '';
+      document.getElementById('postExcerpt').value = data.excerpt || '';
+      document.getElementById('postTags').value = data.tags || '';
+      document.getElementById('postCategory').value = data.category || '';
+      document.getElementById('postStatus').value = data.status || 'published';
+      document.getElementById('publishDate').value = data.publishDate || '';
+      document.getElementById('allowComments').checked = data.allowComments !== false;
+      document.getElementById('metaTitle').value = data.metaTitle || '';
+      document.getElementById('metaDescription').value = data.metaDescription || '';
+    }
+
+    function validateForm(data) {
+      if (!data.title.trim()) {
+        alert('Lütfen yazı başlığını girin.');
+        return false;
+      }
+      
+      if (!data.content.trim()) {
+        alert('Lütfen yazı içeriğini girin.');
+        return false;
+      }
+      
+      if (!data.category) {
+        alert('Lütfen bir kategori seçin.');
+        return false;
+      }
+      
+      return true;
+    }
+  </script>
+
+  <style>
+    .editor-wrapper {
+      background-color: hsl(var(--surface));
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid hsl(var(--gray-200));
+    }
+
+    .featured-image-upload {
+      position: relative;
+    }
+
+    .upload-area {
+      border: 2px dashed hsl(var(--gray-300));
+      border-radius: var(--radius-lg);
+      padding: var(--space-12);
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      background-color: hsl(var(--gray-50));
+    }
+
+    .upload-area:hover,
+    .upload-area.dragover {
+      border-color: hsl(var(--primary));
+      background-color: hsl(var(--primary-light) / 0.1);
+    }
+
+    .upload-placeholder i {
+      font-size: var(--font-size-4xl);
+      color: hsl(var(--gray-400));
+      margin-bottom: var(--space-4);
+    }
+
+    .image-preview {
+      position: relative;
+      display: inline-block;
+    }
+
+    .remove-image {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .editor-toolbar {
+      border: 1px solid hsl(var(--gray-300));
+      border-bottom: none;
+      padding: var(--space-2);
+      background-color: hsl(var(--gray-50));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .editor-area {
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      border-top: none;
+      resize: vertical;
+    }
+
+    .editor-area:focus {
+      outline: none;
+      border-color: hsl(var(--primary));
+      box-shadow: 0 0 0 0.2rem hsl(var(--primary) / 0.25);
+    }
+
+    .sidebar-card {
+      background-color: hsl(var(--surface));
+      border: 1px solid hsl(var(--gray-200));
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-6);
+    }
+
+    .sidebar-card .card-title {
+      background-color: hsl(var(--gray-50));
+      padding: var(--space-4);
+      margin: 0;
+      border-bottom: 1px solid hsl(var(--gray-200));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .sidebar-card .card-body {
+      padding: var(--space-4);
+    }
+
+    .footer {
+      background-color: hsl(var(--gray-900));
+      color: hsl(var(--gray-300));
+      padding: var(--space-16) 0 var(--space-8);
+      margin-top: var(--space-16);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: hsl(var(--text-inverse));
+      margin-bottom: var(--space-4);
+    }
+
+    .footer-brand i {
+      font-size: var(--font-size-2xl);
+      margin-right: var(--space-2);
+      color: hsl(var(--primary));
+    }
+
+    .footer-title {
+      color: hsl(var(--text-inverse));
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-4);
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: var(--space-2);
+    }
+
+    .footer-links a {
+      color: hsl(var(--gray-400));
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: hsl(var(--primary));
+    }
+
+    .footer-divider {
+      border-color: hsl(var(--gray-700));
+      margin: var(--space-8) 0;
+    }
+
+    .footer-copyright {
+      color: hsl(var(--gray-400));
+      margin: 0;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-4);
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: hsl(var(--gray-800));
+      color: hsl(var(--gray-400));
+      border-radius: 50%;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .social-link:hover {
+      background-color: hsl(var(--primary));
+      color: hsl(var(--text-inverse));
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .footer-social {
+        justify-content: center;
+        margin-top: var(--space-4);
+      }
+    }
+  </style>
+</body>
+</html>
